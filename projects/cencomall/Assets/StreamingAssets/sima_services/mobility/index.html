@@ -10,6 +10,9 @@
   try {
     var params = new URLSearchParams(window.location.search || "");
     var auto = params.get("autoMap") === "1" || params.get("autoRoute") === "1";
+    // La app abre «Ubicación del servicio» con ?serviceId=…&autoMap=1 y sin from (el salto desde Servicios trae from=servicios).
+    // Se guarda al cargar: más abajo autoMap y autoRoute se borran de la dirección.
+    window.__directServiceMapLaunch = auto && !!params.get("serviceId") && params.get("from") !== "servicios";
     if (!auto) {
       try {
         var raw = "";
@@ -8121,6 +8124,12 @@ function isDeepLinkServiceRouteActive() {
 // User-initiated close of the map view. From a Servicios deep-link this returns
 // the user to Servicios; otherwise it just tears the map overlay down locally.
 function closeMapView() {
+  // Mapa abierto directo por el asistente (botón o voz): detrás no hay nada que el visitante haya pedido, así que atrás cierra la pantalla.
+  if (isDirectServiceMapSession()) {
+    teardownMapView();
+    closeWebview();
+    return;
+  }
   if (backToServiciosIfNeeded()) {
     window.location.href = "../servicios/index.html";
     return;
@@ -8181,6 +8190,12 @@ function teardownMapView() {
   try {
     if (currentMobilityView() === 'map') popMobilityView();
   } catch (e) {}
+}
+
+// Mapa de un servicio abierto por la app, no por el salto desde Servicios (from=servicios o su pedido guardado).
+function isDirectServiceMapSession() {
+  if (window.pendingServiceRouteSource === "servicios" || isCustomerServiceRouteFromServicios()) return false;
+  return window.__directServiceMapLaunch === true;
 }
 
 function backToServiciosIfNeeded() {
