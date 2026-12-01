@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "project": "cencomall",
-  "version": "2026.11.24-67",
+  "version": "2026.11.30-68",
   "baseUrl": "https://sima-assistant-html-hub-rho.vercel.app/cencomall",
-  "generatedAt": "2026-11-24T15:17:46.085Z",
+  "generatedAt": "2026-12-01T01:06:39.745Z",
   "hashAlgorithm": "sha256",
   "rollbackTo": null,
   "entryPoints": [
@@ -210,8 +210,8 @@
     },
     {
       "path": "mobility/index.html",
-      "size": 288810,
-      "sha256": "5d14a3b650decd2ddb8d393fb826f991d962fb2ee3aaadf7213567bdec1afb3a"
+      "size": 289702,
+      "sha256": "909a1c703802260d6c594db264be674f167578f14410219558b543011c3c7859"
     },
     {
       "path": "mobility/indexMobility.html",
